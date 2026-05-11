@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ZUMARY — De la improvisación a la dirección estratégica</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --azul:#42548A;
+  --azul-dark:#2e3d6b;
+  --gris:#A8AABC;
+  --vino:#893F49;
+  --vino-dark:#6e2f38;
+  --rosa:#BFA5A6;
+  --claro:#F4F5F8;
+  --blanco:#ffffff;
+  --texto:#1a1f2e;
+  --verde:#2e7d32;
+  --verde-bg:#e4f4e8;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--claro);color:var(--texto);overflow-x:hidden;}
+html{scroll-behavior:smooth;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--claro);}
+::-webkit-scrollbar-thumb{background:var(--gris);border-radius:3px;}
+
+/* ─── NAV ─── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--azul-dark);padding:0 32px;height:66px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 24px rgba(0,0,0,0.3);}
+.nav-logo{display:flex;align-items:center;}
+.nav-logo img{height:52px;width:auto;object-fit:contain;mix-blend-mode:lighten;filter:brightness(1.05);background:transparent;}
+
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-links a{color:rgba(255,255,255,0.65);font-size:13px;font-weight:500;text-decoration:none;padding:7px 14px;border-radius:7px;transition:.2s;cursor:pointer;}
+.nav-links a:hover{color:white;background:rgba(255,255,255,0.08);}
+.nav-links a.active{color:white;}
+.nav-links .nav-cta{background:var(--vino);color:white;font-weight:700;padding:8px 20px;border-radius:8px;}
+.nav-links .nav-cta:hover{background:var(--vino-dark);}
+
+/* ─── VISTAS ─── */
+.view{display:none;min-height:100vh;padding-top:66px;}
+.view.active{display:block;}
+
+/* ════════ HERO ════════ */
+.hero{
+  background:linear-gradient(140deg,var(--azul-dark) 0%,var(--azul) 55%,#6a3a48 100%);
+  padding:80px 60px 72px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(191,165,166,0.1) 0%,transparent 70%);border-radius:50%;}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-60px;width:350px;height:350px;background:radial-gradient(circle,rgba(137,63,73,0.12) 0%,transparent 70%);border-radius:50%;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.08);border:1px solid rgba(191,165,166,0.4);color:var(--rosa);font-size:11px;font-weight:700;letter-spacing:2px;padding:6px 20px;border-radius:30px;margin-bottom:26px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:43px;font-weight:900;line-height:1.2;color:white;max-width:780px;margin:0 auto 20px;}
+.hero h1 em{color:var(--rosa);font-style:italic;}
+.hero p{font-size:16px;color:rgba(255,255,255,0.72);max-width:580px;margin:0 auto 36px;line-height:1.75;font-weight:300;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.btn-hero{background:var(--vino);color:white;border:none;padding:15px 36px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;box-shadow:0 4px 20px rgba(137,63,73,0.4);}
+.btn-hero:hover{background:var(--vino-dark);transform:translateY(-2px);}
+.btn-hero-out{background:transparent;color:white;border:2px solid rgba(255,255,255,0.3);padding:13px 28px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;}
+.btn-hero-out:hover{border-color:var(--rosa);color:var(--rosa);}
+
+/* ════════ SECCIONES LANDING ════════ */
+.sec{padding:64px 60px;}
+.sec-dark{background:var(--azul-dark);}
+.sec-wine{background:linear-gradient(135deg,var(--vino-dark),var(--vino));}
+.sec-light{background:#fff;}
+.sec-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;text-align:center;color:var(--azul);margin-bottom:6px;}
+.sec-title.light{color:white;}
+.sec-sub{text-align:center;font-size:14px;color:var(--gris);margin-bottom:38px;font-weight:300;}
+.sec-sub.light{color:rgba(255,255,255,0.6);}
+.cards-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.card-item{background:white;border-radius:14px;padding:24px 20px;flex:1;min-width:200px;max-width:240px;box-shadow:0 2px 16px rgba(66,84,138,0.08);transition:.2s;}
+.card-item:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(66,84,138,0.14);}
+.card-item.vino{border-top:4px solid var(--vino);}
+.card-item.azul{border-top:4px solid var(--azul);}
+.card-item.rosa{border-top:4px solid var(--rosa);}
+.ci-icon{font-size:32px;margin-bottom:12px;}
+.ci-title{font-size:14px;font-weight:700;color:var(--azul);margin-bottom:6px;}
+.ci-text{font-size:13px;color:#777;line-height:1.55;}
+
+/* PASOS */
+.paso-num{width:44px;height:44px;background:var(--vino);border-radius:50%;color:white;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 4px 12px rgba(137,63,73,0.35);}
+.card-item.paso-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-top:4px solid var(--vino);}
+.card-item.paso-card .ci-title{color:white;}
+.card-item.paso-card .ci-text{color:rgba(255,255,255,0.55);}
+
+/* INCLUYE */
+.incluye-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:960px;margin:0 auto;}
+@media(max-width:700px){.incluye-grid{grid-template-columns:1fr 1fr;}}
+
+/* ACOMPAÑAMIENTO SECCIONES */
+.acomp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:960px;margin:0 auto;}
+.acomp-card{background:white;border-radius:16px;padding:28px 22px;box-shadow:0 2px 20px rgba(66,84,138,0.09);border-bottom:4px solid var(--azul);transition:.2s;position:relative;overflow:hidden;}
+.acomp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--azul),var(--vino));}
+.acomp-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(66,84,138,0.14);}
+.acomp-icon{font-size:36px;margin-bottom:14px;}
+.acomp-num{position:absolute;top:18px;right:18px;font-size:11px;font-weight:800;color:var(--vino);background:#fce8ea;padding:3px 10px;border-radius:20px;letter-spacing:1px;}
+.acomp-title{font-size:15px;font-weight:700;color:var(--azul);margin-bottom:8px;}
+.acomp-desc{font-size:13px;color:#666;line-height:1.6;}
+.acomp-list{list-style:none;margin-top:12px;}
+.acomp-list li{font-size:12px;color:#555;padding:4px 0;display:flex;align-items:flex-start;gap:6px;border-bottom:1px solid #f0f2f8;}
+.acomp-list li:last-child{border:none;}
+.acomp-list li::before{content:"✓";color:var(--vino);font-weight:800;font-size:11px;margin-top:2px;flex-shrink:0;}
+
+/* PROPUESTA DE VALOR */
+.valor-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:880px;margin:0 auto;}
+.valor-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:24px;}
+.valor-card h4{color:white;font-size:14px;font-weight:700;margin-bottom:8px;}
+.valor-card ul{list-style:none;}
+.valor-card ul li{color:rgba(255,255,255,0.65);font-size:13px;padding:5px 0;display:flex;align-items:flex-start;gap:7px;}
+.valor-card ul li::before{content:"→";color:var(--rosa);font-weight:700;flex-shrink:0;}
+
+/* CONTACTO / AGENDAR LANDING */
+.contacto-wrap{display:flex;gap:28px;max-width:960px;margin:0 auto;flex-wrap:wrap;}
+.contacto-info{flex:1;min-width:260px;}
+.contacto-form{flex:1.4;min-width:300px;}
+.cinfo-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;}
+.cinfo-icon{width:42px;height:42px;background:rgba(191,165,166,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.cinfo-t{font-size:13px;font-weight:700;color:white;}
+.cinfo-s{font-size:12px;color:rgba(255,255,255,0.55);}
+.cform-box{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:24px;}
+.cform-title{color:white;font-size:15px;font-weight:700;margin-bottom:18px;}
+.cfr{margin-bottom:13px;}
+.cfr label{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,0.7);margin-bottom:4px;letter-spacing:.5px;}
+.cfr input,.cfr select,.cfr textarea{width:100%;padding:10px 13px;border:1.5px solid rgba(255,255,255,0.15);border-radius:8px;font-size:13px;color:white;background:rgba(255,255,255,0.08);font-family:'DM Sans',sans-serif;transition:.2s;}
+.cfr input::placeholder,.cfr textarea::placeholder{color:rgba(255,255,255,0.35);}
+.cfr input:focus,.cfr select:focus,.cfr textarea:focus{outline:none;border-color:var(--rosa);background:rgba(255,255,255,0.12);}
+.cfr select option{background:var(--azul-dark);color:white;}
+.cfr textarea{height:75px;resize:none;}
+.btn-cform{background:var(--vino);color:white;border:none;width:100%;padding:13px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;margin-top:4px;}
+.btn-cform:hover{background:var(--vino-dark);}
+
+/* PRECIO */
+.precio-wrap{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;max-width:880px;margin:0 auto;}
+.precio-box{background:white;border-radius:20px;padding:36px 32px;width:340px;box-shadow:0 8px 40px rgba(66,84,138,0.14);border:2px solid var(--vino);position:relative;overflow:hidden;}
+.precio-box::before{content:'RECOMENDADO';position:absolute;top:22px;right:-32px;background:var(--vino);color:white;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:6px 48px;transform:rotate(45deg);overflow:visible;}
+.precio-box.alt{border-color:var(--azul);}
+.precio-box.alt::before{content:'ARRANQUE';background:var(--azul);}
+.precio-label{font-size:11px;font-weight:700;color:var(--vino);letter-spacing:3px;margin-bottom:8px;}
+.precio-box.alt .precio-label{color:var(--azul);}
+.precio-num{font-size:52px;font-weight:800;color:var(--azul);line-height:1;}
+.precio-mes{font-size:13px;color:var(--gris);margin-bottom:20px;font-weight:300;}
+.precio-list{list-style:none;margin-bottom:24px;}
+.precio-list li{font-size:13px;color:var(--azul);padding:8px 0;border-bottom:1px solid #f0f2f8;display:flex;align-items:center;gap:8px;}
+.precio-list li::before{content:"✓";color:var(--vino);font-weight:800;font-size:14px;}
+.btn-precio{background:var(--azul);color:white;border:none;width:100%;padding:14px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;}
+.btn-precio:hover{background:var(--azul-dark);}
+
+/* TESTIMONIO */
+.testim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:880px;margin:0 auto;}
+.testim-card{background:white;border-radius:14px;padding:22px;box-shadow:0 2px 16px rgba(66,84,138,0.07);}
+.testim-stars{color:#f4b400;font-size:13px;margin-bottom:8px;}
+.testim-text{font-size:13px;color:#555;line-height:1.65;font-style:italic;margin-bottom:12px;}
+.testim-name{font-size:12px;font-weight:700;color:var(--azul);}
+.testim-role{font-size:11px;color:var(--gris);}
+
+/* FOOTER */
+.land-footer{background:var(--azul-dark);color:var(--gris);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.land-footer img{height:40px;mix-blend-mode:lighten;filter:brightness(1.05);background:transparent;}
+.land-footer-center{font-size:12px;text-align:center;}
+.land-footer-center strong{color:var(--rosa);letter-spacing:3px;font-size:13px;display:block;margin-bottom:4px;}
+.land-footer-links{display:flex;gap:16px;}
+.land-footer-links a{font-size:12px;color:rgba(255,255,255,0.45);text-decoration:none;}
+.land-footer-links a:hover{color:var(--rosa);}
+
+/* ════════════════════════════
+   PLATAFORMA INTERNA
+════════════════════════════ */
+.plat-layout{display:flex;height:calc(100vh - 66px);overflow:hidden;}
+
+/* SIDEBAR */
+.plat-sidebar{width:216px;background:var(--azul-dark);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
+.plat-logo-wrap{padding:14px 16px 12px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.plat-logo-wrap img{height:42px;width:auto;object-fit:contain;mix-blend-mode:lighten;filter:brightness(1.05);background:transparent;}
+.plat-user{padding:12px 16px 12px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.plat-user .pu-name{color:white;font-size:13px;font-weight:700;}
+.plat-user .pu-plan{display:inline-flex;align-items:center;gap:4px;color:var(--rosa);font-size:11px;margin-top:4px;background:rgba(191,165,166,0.12);padding:3px 8px;border-radius:10px;}
+.sb-sec{padding:12px 16px 4px;color:var(--gris);font-size:10px;font-weight:700;letter-spacing:2px;}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 16px;color:rgba(255,255,255,0.6);font-size:13px;cursor:pointer;transition:.15s;border-left:3px solid transparent;}
+.sb-item:hover{background:rgba(255,255,255,0.07);color:white;}
+.sb-item.on{background:rgba(137,63,73,0.25);color:white;border-left:3px solid var(--vino);}
+.sb-item .si{font-size:15px;width:20px;text-align:center;}
+
+/* MAIN */
+.plat-main{flex:1;overflow-y:auto;background:var(--claro);padding:28px 30px 50px;}
+.pg{display:none;}.pg.on{display:block;}
+.pg-h{font-family:'Playfair Display',serif;font-size:23px;font-weight:700;color:var(--azul);margin-bottom:2px;}
+.pg-s{font-size:12px;color:var(--gris);margin-bottom:22px;font-weight:300;}
+
+/* STATS */
+.stats{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+.st-card{background:white;border-radius:12px;padding:16px 18px;flex:1;min-width:120px;box-shadow:0 1px 10px rgba(66,84,138,0.07);}
+.st-n{font-size:28px;font-weight:800;color:var(--azul);}
+.st-l{font-size:11px;color:var(--gris);margin-top:1px;}
+.st-s{font-size:11px;color:var(--vino);font-weight:700;margin-top:3px;}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;}
+.wcard{background:white;border-radius:12px;padding:18px;box-shadow:0 1px 10px rgba(66,84,138,0.07);}
+.wcard-t{font-size:13px;font-weight:700;color:var(--azul);margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+
+/* PROGRESS */
+.pi{margin-bottom:10px;}
+.pi-l{display:flex;justify-content:space-between;font-size:11px;color:var(--azul);margin-bottom:3px;font-weight:500;}
+.pbar{height:7px;background:#eee;border-radius:4px;overflow:hidden;}
+.pfill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--azul),var(--vino));}
+
+/* MÓDULOS */
+.mod-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0f2f8;cursor:pointer;transition:.15s;}
+.mod-row:last-child{border:none;}
+.mod-row:hover{opacity:.85;}
+.mod-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.ic-done{background:#e4f4e8;} .ic-act{background:#e8ecf8;} .ic-lock{background:#f4f4f4;}
+.mt{font-size:12px;font-weight:700;color:var(--azul);}
+.ms{font-size:11px;color:var(--gris);}
+.mbadge{margin-left:auto;font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;flex-shrink:0;}
+.mb-done{background:#e4f4e8;color:#2e7d32;} .mb-act{background:#e8ecf8;color:var(--azul);} .mb-lock{background:#f4f4f4;color:#bbb;}
+
+/* LECCIÓN ABIERTA */
+.leccion-panel{background:var(--claro);border-radius:10px;padding:14px;margin-top:10px;display:none;}
+.lec-video{background:linear-gradient(135deg,var(--azul-dark),var(--azul));border-radius:10px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;cursor:pointer;margin-bottom:12px;transition:.2s;}
+.lec-video:hover{opacity:.9;}
+.lec-video .play{font-size:36px;margin-bottom:6px;}
+.lec-video .lv-title{font-size:13px;font-weight:600;}
+.lec-desc{font-size:12px;color:#555;line-height:1.65;margin-bottom:10px;}
+.lec-items{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.lec-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12px;cursor:pointer;transition:.15s;}
+.lec-item.done{background:#e4f4e8;color:var(--verde);}
+.lec-item.active{background:#e8ecf8;color:var(--azul);font-weight:700;}
+.lec-item.locked{background:#f4f4f4;color:#bbb;cursor:default;}
+.btn-sm{background:var(--vino);color:white;border:none;padding:8px 16px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;}
+.btn-sm:hover{background:var(--vino-dark);}
+.btn-sm.azul{background:var(--azul);}
+.btn-sm.azul:hover{background:var(--azul-dark);}
+
+/* HERRAMIENTAS */
+.tool-card{background:white;border-radius:12px;padding:18px 14px;text-align:center;cursor:pointer;transition:.2s;border:2px solid transparent;box-shadow:0 1px 10px rgba(66,84,138,0.07);}
+.tool-card:hover{border-color:var(--vino);transform:translateY(-3px);box-shadow:0 6px 20px rgba(137,63,73,0.15);}
+.tool-card.open{border-color:var(--azul);}
+.tc-icon{font-size:32px;margin-bottom:8px;}
+.tc-name{font-size:12px;font-weight:700;color:var(--azul);}
+.tc-desc{font-size:11px;color:var(--gris);margin-top:3px;line-height:1.4;}
+.tool-panel{background:white;border-radius:12px;padding:20px;margin-top:14px;box-shadow:0 2px 16px rgba(66,84,138,0.1);display:none;}
+.tool-panel.show{display:block;}
+.tp-title{font-size:15px;font-weight:700;color:var(--azul);margin-bottom:6px;}
+.tp-desc{font-size:13px;color:#555;line-height:1.65;margin-bottom:14px;}
+
+/* BMC preview */
+.bmc-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:4px;font-size:10px;}
+.bmc-cell{background:var(--claro);border-radius:5px;padding:7px;min-height:50px;}
+.bmc-cell b{color:var(--azul);display:block;margin-bottom:3px;font-size:10px;}
+.bmc-cell span{color:#888;font-size:10px;}
+.bmc-row2{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px;}
+
+/* SESIONES */
+.ses-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0f2f8;}
+.ses-row:last-child{border:none;}
+.ses-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.ses-t{font-size:12px;font-weight:700;color:var(--azul);}
+.ses-s{font-size:11px;color:var(--gris);}
+.btn-ag{background:var(--vino);color:white;border:none;padding:6px 13px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;flex-shrink:0;font-family:'DM Sans',sans-serif;transition:.2s;}
+.btn-ag:hover{background:var(--vino-dark);}
+.btn-ag.hecha{background:#e4f4e8;color:#2e7d32;cursor:default;}
+
+/* LOGROS */
+.logro{display:inline-flex;align-items:center;gap:5px;background:var(--claro);border-radius:8px;padding:7px 12px;font-size:11px;font-weight:700;margin:4px;}
+.logro.done{background:#e4f4e8;color:#2e7d32;}
+.logro.lock{color:#bbb;}
+
+/* FORM */
+.fr{margin-bottom:13px;}
+.fr label{display:block;font-size:11px;font-weight:700;color:var(--azul);margin-bottom:4px;letter-spacing:.5px;}
+.fr input,.fr select,.fr textarea{width:100%;padding:9px 12px;border:1.5px solid #dde1ef;border-radius:8px;font-size:13px;color:var(--azul);background:#fafbff;font-family:'DM Sans',sans-serif;transition:.2s;}
+.fr input:focus,.fr select:focus,.fr textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(66,84,138,0.1);}
+.fr textarea{height:75px;resize:none;}
+.btn-form{background:var(--azul);color:white;border:none;width:100%;padding:13px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;margin-top:4px;}
+.btn-form:hover{background:var(--azul-dark);}
+.contact-card{background:white;border-radius:12px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:13px;box-shadow:0 1px 10px rgba(66,84,138,0.07);}
+.cc-icon{width:40px;height:40px;background:var(--claro);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.cc-t{font-size:13px;font-weight:700;color:var(--azul);}
+.cc-s{font-size:12px;color:var(--gris);font-weight:300;}
+
+/* PROPUESTA DE VALOR INTERNA */
+.pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+.pv-card{background:white;border-radius:12px;padding:20px;box-shadow:0 1px 10px rgba(66,84,138,0.07);border-left:4px solid var(--azul);}
+.pv-card.wine{border-left-color:var(--vino);}
+.pv-card h4{font-size:13px;font-weight:700;color:var(--azul);margin-bottom:10px;}
+.pv-card.wine h4{color:var(--vino);}
+.pv-list{list-style:none;}
+.pv-list li{font-size:12px;color:#555;padding:5px 0;border-bottom:1px solid #f5f5f5;display:flex;align-items:flex-start;gap:6px;}
+.pv-list li:last-child{border:none;}
+.pv-list li::before{content:"✓";color:var(--vino);font-weight:800;font-size:11px;margin-top:1px;flex-shrink:0;}
+
+/* CERTIFICADO */
+.cert-box{background:linear-gradient(135deg,var(--azul-dark),var(--azul));border-radius:14px;padding:24px;color:white;text-align:center;margin-top:14px;}
+.cert-icon{font-size:40px;margin-bottom:8px;}
+.cert-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:6px;}
+.cert-sub{font-size:12px;color:rgba(255,255,255,0.65);}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav class="nav">
+  <div class="nav-logo">
+    <img src="data:image/png;base64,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" alt="ZUMARY"/>
+  </div>
+  <div class="nav-links">
+    <a onclick="goView('landing',this)" class="active">Inicio</a>
+    <a onclick="goView('landing',this);setTimeout(()=>document.getElementById('sec-acomp').scrollIntoView({behavior:'smooth'}),100)">Acompañamiento</a>
+    <a onclick="goView('landing',this);setTimeout(()=>document.getElementById('sec-precio').scrollIntoView({behavior:'smooth'}),100)">Planes</a>
+    <a onclick="goView('landing',this);setTimeout(()=>document.getElementById('sec-contacto').scrollIntoView({behavior:'smooth'}),100)">Contacto</a>
+    <a onclick="goView('plat',this);goPage('inicio',document.querySelector('.sb-item'))" class="nav-cta">Acceder →</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     LANDING
+══════════════════════════════════════ -->
+<div id="view-landing" class="view active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">✦ PROGRAMA DE ACOMPAÑAMIENTO ESTRATÉGICO</div>
+    <h1>De la improvisación a la <em>dirección estratégica</em>: convierte tu negocio en una empresa organizada y rentable</h1>
+    <p>Entiende tu negocio, define su rumbo y formaliza sus procesos con herramientas prácticas que convierten tus ideas en acciones claras de crecimiento.</p>
+    <div class="hero-btns">
+      <button class="btn-hero" onclick="goView('landing',document.querySelectorAll('.nav-links a')[3]);setTimeout(()=>document.getElementById('sec-contacto').scrollIntoView({behavior:'smooth'}),100)">Agendar mi sesión gratuita →</button>
+      <button class="btn-hero-out" onclick="document.getElementById('sec-precio').scrollIntoView({behavior:'smooth'})">Ver planes y precios</button>
+    </div>
+  </div>
+
+  <!-- PROBLEMAS -->
+  <div class="sec sec-light">
+    <div class="sec-title">¿Te identificas con esto?</div>
+    <div class="sec-sub">El punto de partida de todos nuestros clientes</div>
+    <div class="cards-row">
+      <div class="card-item vino"><div class="ci-icon">😵</div><div class="ci-title">No sabes por dónde empezar</div><p class="ci-text">Tienes la idea y las ganas, pero el negocio sigue igual sin rumbo claro.</p></div>
+      <div class="card-item vino"><div class="ci-icon">📦</div><div class="ci-title">Todo está desorganizado</div><p class="ci-text">Procesos en la cabeza, sin documentar, sin estructura ni claridad.</p></div>
+      <div class="card-item vino"><div class="ci-icon">📉</div><div class="ci-title">Decisiones sin base estratégica</div><p class="ci-text">Improvisas cada decisión porque no tienes una estrategia definida.</p></div>
+      <div class="card-item vino"><div class="ci-icon">💸</div><div class="ci-title">El negocio no crece</div><p class="ci-text">Trabajas mucho pero los resultados no se ven. Falta dirección y foco.</p></div>
+    </div>
+  </div>
+
+  <!-- CÓMO FUNCIONA -->
+  <div class="sec sec-dark">
+    <div class="sec-title light">¿Cómo funciona ZUMARY?</div>
+    <div class="sec-sub light">3 pasos para transformar tu negocio este mes</div>
+    <div class="cards-row">
+      <div class="card-item paso-card"><div class="paso-num">1</div><div class="ci-title">Diagnóstico inicial</div><p class="ci-text">Identificamos el estado real de tu negocio con el Business Model Canvas y herramientas visuales.</p></div>
+      <div class="card-item paso-card"><div class="paso-num">2</div><div class="ci-title">Estructura estratégica</div><p class="ci-text">Definimos misión, visión, valores y objetivos SMART para darle rumbo claro a tu empresa.</p></div>
+      <div class="card-item paso-card"><div class="paso-num">3</div><div class="ci-title">Plan de acción</div><p class="ci-text">Formalizamos tus procesos y convertimos tus ideas en acciones concretas y medibles de crecimiento.</p></div>
+    </div>
+  </div>
+
+  <!-- PROPUESTA DE VALOR -->
+  <div class="sec sec-wine" id="sec-valor">
+    <div class="sec-title light">Lo que prometemos y cumplimos con cada cliente</div>
+    <div class="valor-grid">
+      <div class="valor-card">
+        <h4>🎯 Lo que resolvemos</h4>
+        <ul>
+          <li>No saber por dónde empezar ni qué rumbo tomar</li>
+          <li>Falta de organización y procesos claros</li>
+          <li>Tomar decisiones sin una base estratégica</li>
+          <li>Ideas sin convertir en acciones concretas</li>
+        </ul>
+      </div>
+      <div class="valor-card">
+        <h4>✨ Lo que logramos juntos</h4>
+        <ul>
+          <li>Claridad total sobre qué hacer y hacia dónde llevar el negocio</li>
+          <li>Estructura estratégica: misión, visión, valores y objetivos</li>
+          <li>Procesos formalizados y documentados</li>
+          <li>Plan de acción real con métricas de crecimiento</li>
+        </ul>
+      </div>
+      <div class="valor-card">
+        <h4>📦 Lo que entregamos</h4>
+        <ul>
+          <li>Diagnóstico estratégico inicial (BMC)</li>
+          <li>Diseño de estructura estratégica completa</li>
+          <li>Modelo básico de formalización de procesos internos</li>
+          <li>Plan de acción para encaminar el crecimiento</li>
+        </ul>
+      </div>
+      <div class="valor-card">
+        <h4>🚀 El resultado esperado</h4>
+        <ul>
+          <li>Ver el negocio más ordenado, profesional y con proyección</li>
+          <li>Aumentar tus ingresos con una base estratégica sólida</li>
+          <li>Dirigir estratégicamente para lograr un crecimiento sostenible</li>
+          <li>Convertirte en el director de tu propia empresa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACOMPAÑAMIENTO -->
+  <div class="sec sec-light" id="sec-acomp">
+    <div class="sec-title">Nuestro programa de acompañamiento</div>
+    <div class="sec-sub">Cada mes trabajamos contigo en 4 sesiones estratégicas especializadas</div>
+    <div class="acomp-grid">
+      <div class="acomp-card">
+        <div class="acomp-num">SESIÓN 1</div>
+        <div class="acomp-icon">🔍</div>
+        <div class="acomp-title">Diagnóstico estratégico inicial</div>
+        <div class="acomp-desc">Analizamos tu negocio desde cero con el Business Model Canvas para identificar oportunidades y áreas de mejora.</div>
+        <ul class="acomp-list">
+          <li>Completar el BMC de tu negocio</li>
+          <li>Identificar el área con mayor desorden</li>
+          <li>Definir el punto de partida estratégico</li>
+        </ul>
+      </div>
+      <div class="acomp-card">
+        <div class="acomp-num">SESIÓN 2</div>
+        <div class="acomp-icon">🧭</div>
+        <div class="acomp-title">Identidad y rumbo estratégico</div>
+        <div class="acomp-desc">Construimos la identidad de tu empresa: misión, visión, valores y los objetivos SMART que guiarán tu crecimiento.</div>
+        <ul class="acomp-list">
+          <li>Misión y visión empresarial definidas</li>
+          <li>Valores corporativos claros</li>
+          <li>3 objetivos SMART para el trimestre</li>
+        </ul>
+      </div>
+      <div class="acomp-card">
+        <div class="acomp-num">SESIÓN 3</div>
+        <div class="acomp-icon">⚙️</div>
+        <div class="acomp-title">Formalización de procesos</div>
+        <div class="acomp-desc">Documentamos y organizamos los procesos clave de tu negocio con diagramas simples y manuales internos prácticos.</div>
+        <ul class="acomp-list">
+          <li>Mapa de procesos del negocio</li>
+          <li>Manual operativo básico</li>
+          <li>Protocolos de atención al cliente</li>
+        </ul>
+      </div>
+      <div class="acomp-card">
+        <div class="acomp-num">SESIÓN 4</div>
+        <div class="acomp-icon">📅</div>
+        <div class="acomp-title">Plan de acción y crecimiento</div>
+        <div class="acomp-desc">Convertimos todo lo trabajado en un plan de acción concreto con métricas claras y una hoja de ruta para crecer.</div>
+        <ul class="acomp-list">
+          <li>Plan de acción mensual detallado</li>
+          <li>KPIs de crecimiento definidos</li>
+          <li>Hoja de ruta a 3 y 6 meses</li>
+        </ul>
+      </div>
+      <div class="acomp-card">
+        <div class="acomp-num">SESIÓN 5</div>
+        <div class="acomp-icon">📊</div>
+        <div class="acomp-title">Revisión y ajuste estratégico</div>
+        <div class="acomp-desc">Sesión de seguimiento para revisar avances, medir resultados y ajustar la estrategia según la realidad del negocio.</div>
+        <ul class="acomp-list">
+          <li>Revisión de indicadores KPI</li>
+          <li>Ajustes al plan de acción</li>
+          <li>Nuevas prioridades para el siguiente mes</li>
+        </ul>
+      </div>
+      <div class="acomp-card">
+        <div class="acomp-num">SESIÓN 6</div>
+        <div class="acomp-icon">🌱</div>
+        <div class="acomp-title">Escalabilidad y proyección</div>
+        <div class="acomp-desc">Miramos hacia el futuro: identificamos cómo escalar el negocio, diversificar ingresos y proyectar el crecimiento sostenible.</div>
+        <ul class="acomp-list">
+          <li>Análisis de escalabilidad del modelo</li>
+          <li>Nuevas fuentes de ingresos identificadas</li>
+          <li>Proyección de crecimiento a 1 año</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUÉ INCLUYE -->
+  <div class="sec sec-dark">
+    <div class="sec-title light">¿Qué incluye tu suscripción?</div>
+    <div class="sec-sub light">Todo lo que necesitas en un solo programa</div>
+    <div class="incluye-grid">
+      <div class="card-item rosa"><div class="ci-icon">🎓</div><div class="ci-title">5 módulos del curso</div><p class="ci-text">Contenido práctico paso a paso adaptado a microempresas.</p></div>
+      <div class="card-item rosa"><div class="ci-icon">🤝</div><div class="ci-title">4–6 sesiones mensuales</div><p class="ci-text">Acompañamiento personalizado 1 a 1 cada semana según tu plan.</p></div>
+      <div class="card-item rosa"><div class="ci-icon">📋</div><div class="ci-title">Plantillas y formatos</div><p class="ci-text">BMC, mapa de procesos y plan estratégico listos para usar.</p></div>
+      <div class="card-item rosa"><div class="ci-icon">🛠</div><div class="ci-title">Herramientas prácticas</div><p class="ci-text">6 herramientas digitales para organizar y medir tu negocio.</p></div>
+      <div class="card-item rosa"><div class="ci-icon">💬</div><div class="ci-title">Soporte WhatsApp</div><p class="ci-text">Respuesta a tus dudas en menos de 24 horas.</p></div>
+      <div class="card-item rosa"><div class="ci-icon">🏆</div><div class="ci-title">Certificado de logro</div><p class="ci-text">Certificado al completar el programa completo.</p></div>
+    </div>
+  </div>
+
+  <!-- EQUIPO -->
+  <div class="sec sec-light">
+    <div class="sec-title">Quiénes somos</div>
+    <div class="sec-sub">Las personas detrás de ZUMARY</div>
+    <div style="display:flex;gap:28px;justify-content:center;flex-wrap:wrap;max-width:800px;margin:0 auto;">
+      <div class="testim-card" style="flex:1;min-width:260px;max-width:340px;text-align:center;padding:32px 28px;">
+        <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--azul),var(--vino));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px;font-weight:800;color:white;font-family:'Playfair Display',serif;">SM</div>
+        <div class="testim-name" style="font-size:16px;margin-bottom:4px;">Susana Martínez Roldán</div>
+        <div class="testim-role" style="font-size:13px;color:var(--vino);font-weight:700;margin-bottom:12px;">Ingeniera Industrial</div>
+        <p style="font-size:13px;color:#666;line-height:1.65;">Especialista en diseño de procesos y estructuración estratégica de negocios. Acompaña a microempresarios a construir organizaciones sólidas y sostenibles.</p>
+      </div>
+      <div class="testim-card" style="flex:1;min-width:260px;max-width:340px;text-align:center;padding:32px 28px;">
+        <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--vino),var(--azul));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px;font-weight:800;color:white;font-family:'Playfair Display',serif;">YZ</div>
+        <div class="testim-name" style="font-size:16px;margin-bottom:4px;">Yojany Zapata Salazar</div>
+        <div class="testim-role" style="font-size:13px;color:var(--vino);font-weight:700;margin-bottom:12px;">Ingeniera Industrial</div>
+        <p style="font-size:13px;color:#666;line-height:1.65;">Experta en análisis estratégico y gestión empresarial. Guía a emprendedores en la transformación de sus ideas en planes de acción concretos y medibles.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRECIO -->
+  <div class="sec sec-dark" id="sec-precio">
+    <div class="sec-title light">Elige tu plan</div>
+    <div class="sec-sub light">Invierte en la dirección estratégica de tu negocio</div>
+    <div class="precio-wrap">
+      <div class="precio-box alt">
+        <div class="precio-label">PLAN ARRANQUE</div>
+        <div class="precio-num" style="font-size:38px;">XXXXXX</div>
+        <div class="precio-mes">Próximamente</div>
+        <ul class="precio-list">
+          <li>Acceso completo a los 5 módulos</li>
+          <li>4 sesiones de acompañamiento (1/semana)</li>
+          <li>Diagnóstico estratégico inicial</li>
+          <li>Plantillas y formatos descargables</li>
+          <li>Soporte por WhatsApp</li>
+        </ul>
+        <button class="btn-precio" style="background:var(--vino);" onclick="document.getElementById('sec-contacto').scrollIntoView({behavior:'smooth'})">Comenzar ahora →</button>
+      </div>
+      <div class="precio-box">
+        <div class="precio-label">PLAN CRECIMIENTO</div>
+        <div class="precio-num" style="font-size:38px;">XXXXXX</div>
+        <div class="precio-mes">Próximamente</div>
+        <ul class="precio-list">
+          <li>Todo lo del Plan Arranque</li>
+          <li>6 sesiones mensuales (revisión + escalabilidad)</li>
+          <li>Análisis de KPIs mensual incluido</li>
+          <li>Sesión de seguimiento quincenal</li>
+          <li>Certificado de logro al completar</li>
+          <li>Acceso a todas las herramientas prácticas</li>
+        </ul>
+        <button class="btn-precio" onclick="document.getElementById('sec-contacto').scrollIntoView({behavior:'smooth'})">Comenzar ahora →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACTO Y AGENDAR -->
+  <div class="sec sec-wine" id="sec-contacto">
+    <div class="sec-title light">Agenda tu sesión gratuita</div>
+    <div class="sec-sub light">La primera sesión de diagnóstico no tiene costo · Sin compromisos</div>
+    <div class="contacto-wrap">
+      <div class="contacto-info">
+        <a href="https://wa.me/573126957174" target="_blank" style="text-decoration:none;">
+          <div class="cinfo-card" style="cursor:pointer;transition:.2s;" onmouseover="this.style.borderColor='#25D366'" onmouseout="this.style.borderColor='rgba(255,255,255,0.12)'">
+            <div class="cinfo-icon">💬</div>
+            <div><div class="cinfo-t">WhatsApp · Yojany</div><div class="cinfo-s">+57 312 695 7174 · Abrir chat directo</div></div>
+          </div>
+        </a>
+        <a href="https://wa.me/573052514518" target="_blank" style="text-decoration:none;">
+          <div class="cinfo-card" style="cursor:pointer;transition:.2s;" onmouseover="this.style.borderColor='#25D366'" onmouseout="this.style.borderColor='rgba(255,255,255,0.12)'">
+            <div class="cinfo-icon">💬</div>
+            <div><div class="cinfo-t">WhatsApp · Susana</div><div class="cinfo-s">+57 305 251 4518 · Abrir chat directo</div></div>
+          </div>
+        </a>
+        <div class="cinfo-card">
+          <div class="cinfo-icon">📧</div>
+          <div><div class="cinfo-t">Correo electrónico</div><div class="cinfo-s">hola@zumary.co</div></div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-icon">🖥</div>
+          <div><div class="cinfo-t">Modalidad 100% virtual</div><div class="cinfo-s">Google Meet · Sesiones de 60 minutos</div></div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-icon">🗓</div>
+          <div><div class="cinfo-t">Disponibilidad</div><div class="cinfo-s">Lun–Vie · 8:00 AM – 6:00 PM</div></div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-icon">📍</div>
+          <div><div class="cinfo-t">Ubicación base</div><div class="cinfo-s">Medellín, Colombia · Atendemos todo el país</div></div>
+        </div>
+      </div>
+      <div class="contacto-form">
+        <div class="cform-box">
+          <div class="cform-title">📋 Solicitar sesión gratuita de diagnóstico</div>
+          <div class="cfr"><label>Nombre completo</label><input type="text" placeholder="Tu nombre y apellido"/></div>
+          <div class="cfr"><label>WhatsApp / Teléfono</label><input type="text" placeholder="+57 300 000 0000"/></div>
+          <div class="cfr"><label>Correo electrónico</label><input type="email" placeholder="hola@tunegocio.co"/></div>
+          <div class="cfr"><label>¿Cuál es tu negocio?</label><select><option>Comercio / Tienda</option><option>Servicios profesionales</option><option>Gastronomía / Alimentos</option><option>Tecnología / Digital</option><option>Salud y bienestar</option><option>Otro</option></select></div>
+          <div class="cfr"><label>¿En qué necesitas más ayuda?</label><textarea placeholder="Cuéntanos brevemente cuál es tu mayor reto ahora mismo..."></textarea></div>
+          <button class="btn-cform">Quiero mi sesión gratuita →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="land-footer">
+    <img src="data:image/png;base64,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" alt="ZUMARY"/>
+    <div class="land-footer-center">
+      <strong>ZUMARY</strong>
+      <span>De la improvisación a la dirección estratégica · 2026</span>
+    </div>
+    <div class="land-footer-links">
+      <a href="#">Política de privacidad</a>
+      <a href="#">Términos</a>
+      <a href="#" onclick="document.getElementById('sec-contacto').scrollIntoView({behavior:'smooth'});return false;">Contacto</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PLATAFORMA INTERNA
+══════════════════════════════════════ -->
+<div id="view-plat" class="view">
+  <div class="plat-layout">
+
+    <!-- SIDEBAR -->
+    <div class="plat-sidebar">
+      <div class="plat-logo-wrap">
+        <img src="data:image/png;base64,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" alt="ZUMARY"/>
+      </div>
+      <div class="plat-user">
+        <div class="pu-name">Bienvenida, María 👋</div>
+        <div class="pu-plan">🟢 Plan Crecimiento</div>
+      </div>
+      <div class="sb-sec">PRINCIPAL</div>
+      <div class="sb-item on" onclick="goPage('inicio',this)"><span class="si">🏠</span>Inicio</div>
+      <div class="sb-item" onclick="goPage('progreso',this)"><span class="si">📊</span>Mi progreso</div>
+      <div class="sb-item" onclick="goPage('cursos',this)"><span class="si">🎓</span>Mis cursos</div>
+      <div class="sb-item" onclick="goPage('herramientas',this)"><span class="si">🛠</span>Herramientas</div>
+      <div class="sb-item" onclick="goPage('sesiones',this)"><span class="si">📅</span>Mis sesiones</div>
+      <div class="sb-sec">SOPORTE</div>
+      <div class="sb-item" onclick="goPage('agendar',this)"><span class="si">➕</span>Agendar sesión</div>
+      <div class="sb-item"><span class="si">💬</span>WhatsApp</div>
+      <div class="sb-item" onclick="goView('landing',document.querySelector('.nav-links a'))"><span class="si">🌐</span>Volver al inicio</div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="plat-main">
+
+      <!-- INICIO / DASHBOARD -->
+      <div id="pg-inicio" class="pg on">
+        <div class="pg-h">Mi Dashboard</div>
+        <div class="pg-s">Semana 2 de tu programa · ¡Vas muy bien! 🚀</div>
+        <div class="stats">
+          <div class="st-card"><div class="st-n">65%</div><div class="st-l">Progreso general</div><div class="st-s">↑ +12% esta semana</div></div>
+          <div class="st-card"><div class="st-n">2/6</div><div class="st-l">Sesiones del mes</div><div class="st-s">Próxima: vie 16 may</div></div>
+          <div class="st-card"><div class="st-n">3</div><div class="st-l">Módulos completados</div><div class="st-s">1 en progreso</div></div>
+          <div class="st-card"><div class="st-n">5/6</div><div class="st-l">Herramientas usadas</div><div class="st-s">1 nueva disponible</div></div>
+        </div>
+        <div class="g2">
+          <div class="wcard">
+            <div class="wcard-t">📈 Progreso por módulo</div>
+            <div class="pi"><div class="pi-l"><span>Diagnóstico (BMC)</span><span style="color:#2e7d32;font-weight:700;">✓ 100%</span></div><div class="pbar"><div class="pfill" style="width:100%"></div></div></div>
+            <div class="pi"><div class="pi-l"><span>Misión, visión y valores</span><span style="color:#2e7d32;font-weight:700;">✓ 100%</span></div><div class="pbar"><div class="pfill" style="width:100%"></div></div></div>
+            <div class="pi"><div class="pi-l"><span>Estructura estratégica</span><span>80%</span></div><div class="pbar"><div class="pfill" style="width:80%"></div></div></div>
+            <div class="pi"><div class="pi-l"><span>Formalización de procesos</span><span>30%</span></div><div class="pbar"><div class="pfill" style="width:30%"></div></div></div>
+            <div class="pi"><div class="pi-l"><span>Plan de acción</span><span>0%</span></div><div class="pbar"><div class="pfill" style="width:0%"></div></div></div>
+          </div>
+          <div class="wcard">
+            <div class="wcard-t">📅 Mis sesiones</div>
+            <div class="ses-row"><div class="ses-dot" style="background:#4caf50"></div><div><div class="ses-t">Sesión 1 — Diagnóstico</div><div class="ses-s">✓ Completada · 5 may 2026</div></div><div class="btn-ag hecha">Hecha</div></div>
+            <div class="ses-row"><div class="ses-dot" style="background:#4caf50"></div><div><div class="ses-t">Sesión 2 — Identidad y rumbo</div><div class="ses-s">✓ Completada · 9 may 2026</div></div><div class="btn-ag hecha">Hecha</div></div>
+            <div class="ses-row"><div class="ses-dot" style="background:var(--vino)"></div><div><div class="ses-t">Sesión 3 — Procesos</div><div class="ses-s">⏳ Vie 16 may · 10:00 AM</div></div><div class="btn-ag" onclick="goPage('agendar',document.querySelectorAll('.sb-item')[7])">Ver</div></div>
+            <div class="ses-row"><div class="ses-dot" style="background:var(--gris)"></div><div><div class="ses-t">Sesión 4 — Plan de acción</div><div class="ses-s">Pendiente · Por agendar</div></div><div class="btn-ag" onclick="goPage('agendar',document.querySelectorAll('.sb-item')[7])">Agendar</div></div>
+          </div>
+        </div>
+        <div class="wcard">
+          <div class="wcard-t">🚀 Continúa donde lo dejaste</div>
+          <div class="mod-row" onclick="goPage('cursos',document.querySelectorAll('.sb-item')[2])">
+            <div class="mod-ic ic-act">▶️</div>
+            <div><div class="mt">Módulo 3 · Estructura estratégica</div><div class="ms">Lección 4 de 5 · Objetivos SMART — Haz clic para continuar</div></div>
+            <div class="mbadge mb-act" style="margin-left:auto;">En progreso</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROGRESO -->
+      <div id="pg-progreso" class="pg">
+        <div class="pg-h">📊 Mi progreso</div>
+        <div class="pg-s">Así vas en tu programa ZUMARY</div>
+        <div class="wcard" style="margin-bottom:14px;">
+          <div class="wcard-t">Avance general del programa</div>
+          <div style="text-align:center;padding:8px 0 14px;">
+            <div style="font-size:52px;font-weight:800;color:var(--azul);font-family:'Playfair Display',serif;">65%</div>
+            <div style="font-size:12px;color:var(--gris);margin-bottom:10px;">completado · Semana 2 de 4</div>
+            <div class="pbar" style="height:12px;border-radius:6px;"><div class="pfill" style="width:65%;height:100%;"></div></div>
+          </div>
+          <div class="pi"><div class="pi-l"><span>Módulo 1 · Diagnóstico (BMC)</span><span style="color:#2e7d32;font-weight:700;">✓ 100% · 5 lecciones</span></div><div class="pbar"><div class="pfill" style="width:100%"></div></div></div>
+          <div class="pi"><div class="pi-l"><span>Módulo 2 · Misión, visión y valores</span><span style="color:#2e7d32;font-weight:700;">✓ 100% · 4 lecciones</span></div><div class="pbar"><div class="pfill" style="width:100%"></div></div></div>
+          <div class="pi"><div class="pi-l"><span>Módulo 3 · Estructura estratégica</span><span>80% · 4/5 lecciones</span></div><div class="pbar"><div class="pfill" style="width:80%"></div></div></div>
+          <div class="pi"><div class="pi-l"><span>Módulo 4 · Formalización de procesos</span><span>30% · 2/6 lecciones</span></div><div class="pbar"><div class="pfill" style="width:30%"></div></div></div>
+          <div class="pi"><div class="pi-l"><span>Módulo 5 · Plan de acción y crecimiento</span><span>0% · 0/4 lecciones</span></div><div class="pbar"><div class="pfill" style="width:0%"></div></div></div>
+        </div>
+        <div class="g2">
+          <div class="wcard">
+            <div class="wcard-t">🏆 Logros desbloqueados</div>
+            <div style="padding:4px 0;">
+              <span class="logro done">✅ Primer diagnóstico</span>
+              <span class="logro done">✅ BMC completado</span>
+              <span class="logro done">✅ Misión definida</span>
+              <span class="logro done">✅ Visión definida</span>
+              <span class="logro done">✅ Valores corporativos</span>
+              <span class="logro lock">🔒 Procesos formalizados</span>
+              <span class="logro lock">🔒 Plan de acción listo</span>
+              <span class="logro lock">🔒 Programa completado</span>
+            </div>
+          </div>
+          <div class="wcard">
+            <div class="wcard-t">📅 Asistencia a sesiones</div>
+            <div style="display:flex;gap:8px;justify-content:center;padding:10px 0;flex-wrap:wrap;">
+              <div style="text-align:center;"><div style="width:44px;height:44px;background:#e4f4e8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;margin:0 auto 4px;">✅</div><div style="font-size:10px;color:var(--gris);">Ses. 1</div></div>
+              <div style="text-align:center;"><div style="width:44px;height:44px;background:#e4f4e8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;margin:0 auto 4px;">✅</div><div style="font-size:10px;color:var(--gris);">Ses. 2</div></div>
+              <div style="text-align:center;"><div style="width:44px;height:44px;background:#e8ecf8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;margin:0 auto 4px;">⏳</div><div style="font-size:10px;color:var(--gris);">Ses. 3</div></div>
+              <div style="text-align:center;"><div style="width:44px;height:44px;background:#f4f4f4;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;margin:0 auto 4px;">🔒</div><div style="font-size:10px;color:var(--gris);">Ses. 4</div></div>
+              <div style="text-align:center;"><div style="width:44px;height:44px;background:#f4f4f4;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;margin:0 auto 4px;">🔒</div><div style="font-size:10px;color:var(--gris);">Ses. 5</div></div>
+              <div style="text-align:center;"><div style="width:44px;height:44px;background:#f4f4f4;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;margin:0 auto 4px;">🔒</div><div style="font-size:10px;color:var(--gris);">Ses. 6</div></div>
+            </div>
+            <div style="text-align:center;margin-top:6px;font-size:11px;color:var(--gris);">Plan Crecimiento · 6 sesiones mensuales</div>
+          </div>
+        </div>
+        <div class="cert-box">
+          <div class="cert-icon">🏅</div>
+          <div class="cert-title">Certificado de Dirección Estratégica ZUMARY</div>
+          <div class="cert-sub">Completa el 100% del programa para desbloquear tu certificado oficial · Progreso actual: 65%</div>
+        </div>
+      </div>
+
+      <!-- CURSOS -->
+      <div id="pg-cursos" class="pg">
+        <div class="pg-h">🎓 Mis cursos</div>
+        <div class="pg-s">Programa ZUMARY · 5 módulos · 24 lecciones · Avanza a tu ritmo</div>
+        <div class="wcard">
+          <!-- MÓDULO 1 -->
+          <div class="mod-row"><div class="mod-ic ic-done">✅</div>
+            <div><div class="mt">Módulo 1 · Diagnóstico inicial (BMC)</div><div class="ms">5 lecciones · Herramienta visual para entender tu modelo de negocio completo</div></div>
+            <div class="mbadge mb-done">Completado</div>
+          </div>
+          <!-- MÓDULO 2 -->
+          <div class="mod-row"><div class="mod-ic ic-done">✅</div>
+            <div><div class="mt">Módulo 2 · Misión, visión y valores</div><div class="ms">4 lecciones · Define la identidad y propósito estratégico de tu empresa</div></div>
+            <div class="mbadge mb-done">Completado</div>
+          </div>
+          <!-- MÓDULO 3 - ACTIVO -->
+          <div class="mod-row" onclick="toggleLec('m3')">
+            <div class="mod-ic ic-act">▶️</div>
+            <div><div class="mt">Módulo 3 · Estructura estratégica</div><div class="ms">5 lecciones · Objetivos SMART, mapa estratégico — haz clic para ver lecciones</div></div>
+            <div class="mbadge mb-act">En progreso</div>
+          </div>
+          <div class="leccion-panel" id="lec-m3">
+            <div class="lec-video">
+              <div class="play">▶</div>
+              <div class="lv-title">Lección 4: Definir Objetivos SMART para tu negocio</div>
+            </div>
+            <div class="lec-desc">Aprende a construir objetivos claros, medibles y alcanzables. En esta lección definirás los primeros 3 objetivos estratégicos de tu empresa usando la metodología SMART paso a paso con ejemplos reales.</div>
+            <div class="lec-items">
+              <div class="lec-item done">✅ Lección 1 · ¿Qué es la estructura estratégica?</div>
+              <div class="lec-item done">✅ Lección 2 · Análisis FODA aplicado a microempresas</div>
+              <div class="lec-item done">✅ Lección 3 · Mapa estratégico visual</div>
+              <div class="lec-item active">▶ Lección 4 · Objetivos SMART (en curso)</div>
+              <div class="lec-item locked">🔒 Lección 5 · Priorización estratégica</div>
+            </div>
+            <button class="btn-sm">Continuar lección 4 →</button>
+          </div>
+          <!-- MÓDULO 4 -->
+          <div class="mod-row" onclick="toggleLec('m4')">
+            <div class="mod-ic ic-act">📋</div>
+            <div><div class="mt">Módulo 4 · Formalización de procesos</div><div class="ms">6 lecciones · Diagramas de flujo, manuales y protocolos internos</div></div>
+            <div class="mbadge mb-act" style="background:#fff3e0;color:#e65100;">30%</div>
+          </div>
+          <div class="leccion-panel" id="lec-m4">
+            <div class="lec-desc" style="margin-bottom:8px;">Formaliza los procesos clave de tu negocio con herramientas simples y prácticas.</div>
+            <div class="lec-items">
+              <div class="lec-item done">✅ Lección 1 · ¿Qué son los procesos internos?</div>
+              <div class="lec-item done">✅ Lección 2 · Identificar procesos clave del negocio</div>
+              <div class="lec-item active">▶ Lección 3 · Diagramas de flujo simples (en curso)</div>
+              <div class="lec-item locked">🔒 Lección 4 · Manual operativo básico</div>
+              <div class="lec-item locked">🔒 Lección 5 · Protocolos de atención al cliente</div>
+              <div class="lec-item locked">🔒 Lección 6 · Digitalización de procesos</div>
+            </div>
+            <button class="btn-sm">Continuar lección 3 →</button>
+          </div>
+          <!-- MÓDULO 5 -->
+          <div class="mod-row"><div class="mod-ic ic-lock">🔒</div>
+            <div><div class="mt">Módulo 5 · Plan de acción y crecimiento</div><div class="ms">4 lecciones · Hoja de ruta, métricas KPI y proyección de crecimiento</div></div>
+            <div class="mbadge mb-lock">Bloqueado</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERRAMIENTAS -->
+      <div id="pg-herramientas" class="pg">
+        <div class="pg-h">🛠 Herramientas</div>
+        <div class="pg-s">Recursos prácticos para organizar tu negocio · Haz clic en cualquiera para abrirla</div>
+        <div class="g3">
+          <div class="tool-card" id="tc-bmc" onclick="openTool('bmc')"><div class="tc-icon">🗺️</div><div class="tc-name">Business Model Canvas</div><div class="tc-desc">Visualiza tu modelo de negocio completo</div></div>
+          <div class="tool-card" id="tc-smart" onclick="openTool('smart')"><div class="tc-icon">🎯</div><div class="tc-name">Objetivos SMART</div><div class="tc-desc">Define metas claras y medibles</div></div>
+          <div class="tool-card" id="tc-proc" onclick="openTool('proc')"><div class="tc-icon">📋</div><div class="tc-name">Mapa de procesos</div><div class="tc-desc">Formaliza tus procesos internos</div></div>
+          <div class="tool-card" id="tc-valor" onclick="openTool('valor2')"><div class="tc-icon">📊</div><div class="tc-name">Mapa de valor</div><div class="tc-desc">Conecta con tu cliente ideal</div></div>
+          <div class="tool-card" id="tc-plan" onclick="openTool('plan')"><div class="tc-icon">📅</div><div class="tc-name">Plan de acción</div><div class="tc-desc">Cronograma mensual de tareas</div></div>
+          <div class="tool-card" id="tc-kpi" onclick="openTool('kpi')"><div class="tc-icon">📈</div><div class="tc-name">Indicadores KPI</div><div class="tc-desc">Mide el crecimiento de tu negocio</div></div>
+        </div>
+        <div class="tool-panel" id="tool-panel"></div>
+      </div>
+
+
+
+      <!-- SESIONES -->
+      <div id="pg-sesiones" class="pg">
+        <div class="pg-h">📅 Mis sesiones</div>
+        <div class="pg-s">6 sesiones de acompañamiento incluidas · Plan Crecimiento · 60 minutos cada una</div>
+        <div class="wcard">
+          <div class="ses-row"><div class="ses-dot" style="background:#4caf50"></div><div><div class="ses-t">Sesión 1 — Diagnóstico estratégico inicial</div><div class="ses-s">✓ Completada · 5 may 2026 · 10:00 AM · Google Meet</div></div><div class="btn-ag hecha">Realizada</div></div>
+          <div class="ses-row"><div class="ses-dot" style="background:#4caf50"></div><div><div class="ses-t">Sesión 2 — Identidad y rumbo estratégico</div><div class="ses-s">✓ Completada · 9 may 2026 · 10:00 AM · Google Meet</div></div><div class="btn-ag hecha">Realizada</div></div>
+          <div class="ses-row"><div class="ses-dot" style="background:var(--vino)"></div><div><div class="ses-t">Sesión 3 — Formalización de procesos</div><div class="ses-s">⏳ Próxima · Vie 16 may · 10:00 AM · Google Meet</div></div><div class="btn-ag" onclick="goPage('agendar',document.querySelectorAll('.sb-item')[7])">Confirmar</div></div>
+          <div class="ses-row"><div class="ses-dot" style="background:var(--gris)"></div><div><div class="ses-t">Sesión 4 — Plan de acción final</div><div class="ses-s">Pendiente · Vie 23 may · Por agendar</div></div><div class="btn-ag" onclick="goPage('agendar',document.querySelectorAll('.sb-item')[7])">Agendar</div></div>
+          <div class="ses-row"><div class="ses-dot" style="background:var(--gris)"></div><div><div class="ses-t">Sesión 5 — Revisión y ajuste estratégico</div><div class="ses-s">Pendiente · Vie 30 may · Por agendar</div></div><div class="btn-ag" onclick="goPage('agendar',document.querySelectorAll('.sb-item')[7])">Agendar</div></div>
+          <div class="ses-row"><div class="ses-dot" style="background:var(--gris)"></div><div><div class="ses-t">Sesión 6 — Escalabilidad y proyección</div><div class="ses-s">Pendiente · Jun · Por agendar</div></div><div class="btn-ag" onclick="goPage('agendar',document.querySelectorAll('.sb-item')[7])">Agendar</div></div>
+        </div>
+      </div>
+
+      <!-- AGENDAR -->
+      <div id="pg-agendar" class="pg">
+        <div class="pg-h">➕ Agendar sesión</div>
+        <div class="pg-s">Elige tu fecha y horario · Te confirmamos por WhatsApp en menos de 2 horas</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <div class="wcard" style="flex:1;min-width:260px;">
+            <div class="wcard-t">📋 Datos de la sesión</div>
+            <div class="fr"><label>Tipo de sesión</label><select><option>Sesión 3 — Formalización de procesos</option><option>Sesión 4 — Plan de acción final</option><option>Sesión 5 — Revisión estratégica</option><option>Sesión 6 — Escalabilidad</option></select></div>
+            <div class="fr"><label>Fecha preferida</label><input type="date"/></div>
+            <div class="fr"><label>Horario preferido</label><select><option>8:00 AM – 9:00 AM</option><option>10:00 AM – 11:00 AM</option><option>2:00 PM – 3:00 PM</option><option>4:00 PM – 5:00 PM</option></select></div>
+            <div class="fr"><label>¿Qué quieres trabajar en esta sesión?</label><textarea placeholder="Cuéntanos brevemente en qué área necesitas más apoyo..."></textarea></div>
+            <button class="btn-form">Confirmar sesión →</button>
+          </div>
+          <div style="flex:1;min-width:220px;">
+            <a href="https://wa.me/573126957174" target="_blank" style="text-decoration:none;">
+              <div class="contact-card" style="cursor:pointer;border:1.5px solid #e0e4f0;transition:.2s;" onmouseover="this.style.borderColor='#25D366';this.style.boxShadow='0 4px 16px rgba(37,211,102,0.15)'" onmouseout="this.style.borderColor='#e0e4f0';this.style.boxShadow=''">
+                <div class="cc-icon" style="background:#e8f8ee;">💬</div>
+                <div><div class="cc-t">WhatsApp · Yojany</div><div class="cc-s">+57 312 695 7174 · Toca para chatear</div></div>
+              </div>
+            </a>
+            <a href="https://wa.me/573052514518" target="_blank" style="text-decoration:none;">
+              <div class="contact-card" style="cursor:pointer;border:1.5px solid #e0e4f0;transition:.2s;" onmouseover="this.style.borderColor='#25D366';this.style.boxShadow='0 4px 16px rgba(37,211,102,0.15)'" onmouseout="this.style.borderColor='#e0e4f0';this.style.boxShadow=''">
+                <div class="cc-icon" style="background:#e8f8ee;">💬</div>
+                <div><div class="cc-t">WhatsApp · Susana</div><div class="cc-s">+57 305 251 4518 · Toca para chatear</div></div>
+              </div>
+            </a>
+            <div class="contact-card"><div class="cc-icon">📧</div><div><div class="cc-t">Correo</div><div class="cc-s">hola@zumary.co</div></div></div>
+            <div class="contact-card"><div class="cc-icon">🖥</div><div><div class="cc-t">Modalidad</div><div class="cc-s">100% virtual · Google Meet · 60 min</div></div></div>
+            <div class="contact-card"><div class="cc-icon">🗓</div><div><div class="cc-t">Disponibilidad</div><div class="cc-s">Lun–Vie · 8:00 AM – 6:00 PM</div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function goView(id, el) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+function goPage(id, el) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.getElementById('pg-' + id).classList.add('on');
+  document.querySelectorAll('.sb-item').forEach(s => s.classList.remove('on'));
+  if (el) el.classList.add('on');
+}
+function toggleLec(id) {
+  const p = document.getElementById('lec-' + id);
+  if (!p) return;
+  const isOpen = p.style.display === 'block';
+  document.querySelectorAll('.leccion-panel').forEach(x => x.style.display='none');
+  p.style.display = isOpen ? 'none' : 'block';
+}
+const tools = {
+  bmc: {
+    t:'🗺️ Business Model Canvas',
+    d:'Completa los 9 bloques de tu modelo de negocio para visualizar cómo tu empresa crea, entrega y captura valor.',
+    extra:`<div class="bmc-grid" style="margin-top:12px;">
+      <div class="bmc-cell"><b>Socios clave</b><span>Tus aliados estratégicos</span></div>
+      <div class="bmc-cell"><b>Actividades clave</b><span>Lo que haces mejor</span></div>
+      <div class="bmc-cell" style="background:#fce8ea;"><b style="color:var(--vino);">Propuesta de valor</b><span>¿Qué ofreces?</span></div>
+      <div class="bmc-cell"><b>Rel. con clientes</b><span>¿Cómo los tratas?</span></div>
+      <div class="bmc-cell"><b>Segmento clientes</b><span>¿A quién le vendes?</span></div>
+    </div>
+    <div class="bmc-row2" style="margin-top:4px;">
+      <div class="bmc-cell"><b>Estructura de costos</b><span>¿Cuánto gastas?</span></div>
+      <div class="bmc-cell"><b>Fuentes de ingresos</b><span>¿Cómo ganas dinero?</span></div>
+    </div>`
+  },
+  smart:{t:'🎯 Objetivos SMART',d:'Define objetivos Específicos, Medibles, Alcanzables, Relevantes y con Tiempo definido.',extra:`<div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;"><div style="background:#e8ecf8;border-radius:7px;padding:9px 12px;font-size:12px;"><b style="color:var(--azul);">S — Específico:</b> <span style="color:#555;">¿Qué exactamente quiero lograr?</span></div><div style="background:#e8ecf8;border-radius:7px;padding:9px 12px;font-size:12px;"><b style="color:var(--azul);">M — Medible:</b> <span style="color:#555;">¿Cómo sabré que lo logré?</span></div><div style="background:#fce8ea;border-radius:7px;padding:9px 12px;font-size:12px;"><b style="color:var(--vino);">A — Alcanzable:</b> <span style="color:#555;">¿Es realista con mis recursos?</span></div><div style="background:#e8ecf8;border-radius:7px;padding:9px 12px;font-size:12px;"><b style="color:var(--azul);">R — Relevante:</b> <span style="color:#555;">¿Aporta al crecimiento del negocio?</span></div><div style="background:#e8ecf8;border-radius:7px;padding:9px 12px;font-size:12px;"><b style="color:var(--azul);">T — Tiempo:</b> <span style="color:#555;">¿Cuándo lo voy a lograr?</span></div></div>`},
+  proc:{t:'📋 Mapa de procesos',d:'Documenta y formaliza los procesos clave de tu negocio con diagramas simples y claros.',extra:'<div style="background:var(--claro);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;color:#555;line-height:1.7;"><b style="color:var(--azul);">Pasos para crear tu mapa:</b><br/>1. Lista los procesos principales de tu negocio<br/>2. Define el inicio y fin de cada proceso<br/>3. Identifica quién es responsable de cada paso<br/>4. Documenta las excepciones y casos especiales</div>'},
+  valor2:{t:'📊 Mapa de valor',d:'Alinea tu propuesta de valor con los trabajos, alegrías y frustraciones de tu cliente ideal.',extra:`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px;"><div style="background:#e8ecf8;border-radius:7px;padding:9px;font-size:11px;"><b style="color:var(--azul);">Trabajos del cliente</b><span style="display:block;color:#666;margin-top:4px;">¿Qué intenta resolver?</span></div><div style="background:#fce8ea;border-radius:7px;padding:9px;font-size:11px;"><b style="color:var(--vino);">Frustraciones</b><span style="display:block;color:#666;margin-top:4px;">¿Qué le molesta?</span></div><div style="background:#e4f4e8;border-radius:7px;padding:9px;font-size:11px;"><b style="color:#2e7d32;">Alegrías</b><span style="display:block;color:#666;margin-top:4px;">¿Qué quiere lograr?</span></div></div>`},
+  plan:{t:'📅 Plan de acción mensual',d:'Organiza tus tareas y prioridades semana a semana con un cronograma claro y ejecutable.',extra:'<div style="background:var(--claro);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;color:#555;line-height:1.8;"><b style="color:var(--azul);">Tu plan para este mes:</b><br/>📌 Semana 1: Diagnóstico y BMC<br/>📌 Semana 2: Misión, visión y valores<br/>📌 Semana 3: Estructura y objetivos SMART<br/>📌 Semana 4: Plan de acción y métricas</div>'},
+  kpi:{t:'📈 Indicadores KPI',d:'Define y monitorea los indicadores más importantes para medir el crecimiento real de tu negocio.',extra:`<div style="display:flex;flex-direction:column;gap:5px;margin-top:10px;"><div style="background:#e8ecf8;border-radius:7px;padding:8px 12px;font-size:11px;display:flex;justify-content:space-between;align-items:center;"><span style="color:var(--azul);font-weight:700;">Ventas mensuales</span><span style="color:var(--vino);font-weight:700;">↑ Meta: +20%</span></div><div style="background:#e8ecf8;border-radius:7px;padding:8px 12px;font-size:11px;display:flex;justify-content:space-between;align-items:center;"><span style="color:var(--azul);font-weight:700;">Clientes nuevos/mes</span><span style="color:var(--vino);font-weight:700;">Meta: 5 nuevos</span></div><div style="background:#e8ecf8;border-radius:7px;padding:8px 12px;font-size:11px;display:flex;justify-content:space-between;align-items:center;"><span style="color:var(--azul);font-weight:700;">Tasa de retención</span><span style="color:#2e7d32;font-weight:700;">Meta: 80%+</span></div></div>`},
+};
+let openTid = null;
+function openTool(id) {
+  const panel = document.getElementById('tool-panel');
+  if (openTid === id) {
+    panel.classList.remove('show');
+    document.querySelectorAll('.tool-card').forEach(t => t.classList.remove('open'));
+    openTid = null;
+    return;
+  }
+  document.querySelectorAll('.tool-card').forEach(t => t.classList.remove('open'));
+  const tcEl = document.getElementById('tc-' + (id === 'valor2' ? 'valor' : id));
+  if (tcEl) tcEl.classList.add('open');
+  openTid = id;
+  const t = tools[id];
+  panel.innerHTML = `<div class="tp-title">${t.t}</div><p class="tp-desc">${t.d}</p>${t.extra}<br/><button class="btn-sm azul" style="margin-top:8px;">Abrir plantilla completa →</button>`;
+  panel.classList.add('show');
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+</body>
+</html>
